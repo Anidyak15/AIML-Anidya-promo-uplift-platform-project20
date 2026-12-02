@@ -2,7 +2,7 @@ import numpy as np
 from numba import float64, vectorize
 from numpy.lib.stride_tricks import sliding_window_view
 
-_trapezoid = getattr(np, "trapezoid", np.trapz)
+_trapezoid = getattr(np, "trapezoid", None) or getattr(np, "trapz")
 
 
 @vectorize([float64(float64, float64, float64)], nopython=True)
